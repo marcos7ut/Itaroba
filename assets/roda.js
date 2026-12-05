@@ -152,7 +152,7 @@
     h = '<article class="fi" ' + est(e) + '>'
       + '<header class="fh"><p class="kick"><b>' + String(i + 1).padStart(2, '0') + '</b>' + q.n + ' · ' + q.d + (st ? ' · ' + term('luz', '★ Luz do quadrante') : '') + '</p>'
       + '<h2 class="nm">' + esc(o[0]) + '</h2><p class="car">' + esc(o[1]) + '</p></header>'
-      + '<dl class="kv"><dt>' + term('senhor', 'Senhor') + '</dt><dd>' + esc(o[3]) + (ST[i] ? '<small class="sd">' + esc(ST[i]) + '</small>' : '') + '</dd><dt>' + term('combinacao', 'Combinação') + '</dt><dd>' + esc(o[2]) + '</dd>'
+      + '<dl class="kv"><dt>' + term('senhor', 'Senhor') + ' <button type="button" class="term ib" data-t="senhor" aria-label="O que é um Senhor?" title="O que é um Senhor?">i</button></dt><dd>' + esc(o[3]) + (ST[i] ? '<small class="sd">' + esc(ST[i]) + '</small>' : '') + '</dd><dt>' + term('combinacao', 'Combinação') + '</dt><dd>' + esc(o[2]) + '</dd>'
       + '<dt>' + term('dualidade', 'Dualidade') + '</dt><dd>' + dual(i) + '</dd><dt>Atua em</dt><dd>' + esc(D[i][0]) + '</dd></dl>'
       + '<section class="sx"><h3>Característica</h3><p>' + esc(D[i][1]) + '</p></section>'
       + '<section class="sx neg"><h3>Deficiência / negativo</h3><p>' + esc(D[i][2]) + '</p></section>'

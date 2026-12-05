@@ -113,6 +113,9 @@
 #vista-roda .lnk{min-height:2.4rem;padding:.1rem .95rem;border:1.5px solid var(--c);border-radius:99px;background:var(--cb);color:var(--ct);font-weight:700}
 #vista-roda .pill{display:inline-block;padding:0 .6rem;border-radius:99px;border:1.5px solid;font-size:.9rem}
 #vista-roda .term{background:none;border:0;padding:0;font:inherit;color:inherit;border-bottom:2px dotted currentColor;cursor:help}
+#vista-roda .term.ib,#vista-roda .kv dt .term.ib{display:inline-grid;place-items:center;width:1.35em;height:1.35em;margin-left:.3em;vertical-align:.08em;border:1.5px solid currentColor;border-radius:50%;font:italic 700 .8em/1 Georgia,serif;letter-spacing:0;text-transform:none;cursor:pointer;position:relative}
+#vista-roda .term.ib::after{content:"";position:absolute;inset:-.6em}
+#vista-roda .term.ib:hover,#vista-roda .term.ib:focus-visible{background:var(--fg);color:var(--bg)}
 /* ---------- Matriz: tabela com cabeçalho e coluna do nome fixos ---------- */
 #vista-roda .tw{overflow:auto;max-height:74vh;margin-top:.8rem;border:1.5px solid var(--fg);border-radius:.6rem;background:var(--bg);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #vista-roda table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:.95rem;line-height:1.3}
