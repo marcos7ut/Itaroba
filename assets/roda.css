@@ -247,3 +247,17 @@
 /* O app dá traço (stroke) a todo svg, por causa dos ícones; texto e preenchimentos da roda não podem herdar isso */
 #vista-roda svg text{stroke:none}
 #vista-roda .dg .lua{stroke:none}
+
+/* Ficha: descrição do Senhor, 16 qualidades do orixá e "quem vem na posição" */
+#vista-roda .kv .sd{display:block;margin-top:.2rem;font-size:.85rem;line-height:1.45;color:var(--mu)}
+#vista-roda .lgi{margin:-.2rem 0 .5rem;font-size:.85rem}
+#vista-roda .lg .lgo{display:block;padding:0;border:0;background:none;font:700 .7rem var(--san);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;text-align:left}
+#vista-roda .lg .lgo:hover{color:var(--fg)}
+#vista-roda .lg .eu{font-weight:700}
+#vista-roda .lgd summary{font-size:.95rem}
+#vista-roda .gs{margin-top:.6rem;border-top:1px solid var(--ln)}
+#vista-roda .gs summary{min-height:2.6rem;font-size:.92rem}
+#vista-roda .gs dl{margin:0 0 .4rem}
+#vista-roda .gs dt{font-weight:700;margin-top:.55rem}
+#vista-roda .gs dt span{font-weight:400;color:var(--mu)}
+#vista-roda .gs dd{margin:.1rem 0 0;line-height:1.45}
