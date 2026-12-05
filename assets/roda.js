@@ -5,7 +5,7 @@
   var B = window.RodaBusca, norm = B.norm, esc = B.esc;
   var RAIZ = document.getElementById('vista-roda');
   var $ = function (i) { return document.getElementById('rd-' + i); };
-  var Q, O, M, D, LN, LV, G, DU, AP = [], CTX;
+  var Q, O, M, D, LN, LV, G, DU, ST, LK, AP = [], CTX;
   var L = ['Posição', 'Caráter', 'Combinação', 'Senhor', 'Quadrante', 'Direção', 'Plano', 'Sentido', 'Atua em', 'Dualidade'];
   var NS = 'http://www.w3.org/2000/svg', svg = $('wheel'), cx = 200, cy = 200, r1 = 52, r2 = 170;
   var S = 0, fv = null, view = 'linhas', qs = '', T = [], PQ = null, ok = [], hl = [], ai = -1, open = false, wg = [], ws = [], tf = null, dopen = false, tb = 'roda', apId = '', comTexto = false, HX = [];
@@ -20,7 +20,10 @@
     D = n.orixas.map(function (o) { return [o.atuaEm, o.caracteristica, o.deficiencia]; });
     DU = n.orixas.map(function (o) { return o.dualidade; });
     LN = n.linhas.nomes; LV = n.linhas.valores;
-    G = {}; n.glossario.forEach(function (g) { G[g.id] = [g.termo, g.texto]; });
+    ST = n.orixas.map(function (o) { return o.senhorTexto || ''; });
+    /* LK[i] = coluna da matriz que é a linha do próprio orixá i (só 8 orixás têm linha); -1 se não tiver */
+    LK = O.map(function (o) { var k = -1; LN.forEach(function (l, j) { if (norm(l) === norm(o[0])) k = j; }); return k; });
+    G = {}; n.glossario.forEach(function (g) { G[g.id] = [g.termo, g.texto, g.fonte || '']; });
     AP = d.apostilas || [];
     CTX = B.contexto(Q, O);
   }
@@ -134,16 +137,26 @@
     });
     return h ? '<section class="sx"><h3>' + term('apostila', 'Nas apostilas') + '</h3>' + h + '</section>' : '';
   }
+  /* Orixá com linha própria: primeiro as 16 qualidades dele (ex.: a Iansã de Oxum é Oyá Agangbelê);
+     depois, fechado, quem vem na posição dele (ex.: a Oxum de Iansã é Ikalé). Os outros: só a segunda lista. */
+  function linhasCard(i) {
+    var k = LK[i], nm = esc(O[i][0]);
+    var naPosicao = '<div class="lg">' + LN.map(function (n, j) { return '<div><span>' + esc(n) + (k > -1 ? ' de ' + nm : '') + '</span>' + esc(LV[i][j]) + '</div>'; }).join('') + '</div>';
+    if (k < 0) return '<section class="sx"><h3>' + term('linha', 'Linhas') + '</h3>' + naPosicao + '</section>';
+    return '<section class="sx"><h3>As 16 qualidades de ' + nm + '</h3><p class="mu lgi">' + nm + ' em cada orixá da roda. Toque no nome para abrir o orixá.</p><div class="lg">'
+      + O.map(function (x, j) { return '<div' + (j === i ? ' class="eu"' : '') + '><button type="button" class="lgo" data-go="' + j + '">' + esc(x[0]) + '</button>' + esc(LV[j][k]) + '</div>'; }).join('')
+      + '</div></section><details class="lgd"><summary>Quem vem na posição de ' + nm + '</summary>' + naPosicao + '</details>';
+  }
   function card() {
     var i = S, o = O[i], q = Q[i >> 2], e = i >> 2, m = M[i], st = (i + 1) % 4 === 0, b = i & ~3, pv = (i + 15) % 16, nx = (i + 1) % 16, h;
     h = '<article class="fi" ' + est(e) + '>'
       + '<header class="fh"><p class="kick"><b>' + String(i + 1).padStart(2, '0') + '</b>' + q.n + ' · ' + q.d + (st ? ' · ' + term('luz', '★ Luz do quadrante') : '') + '</p>'
       + '<h2 class="nm">' + esc(o[0]) + '</h2><p class="car">' + esc(o[1]) + '</p></header>'
-      + '<dl class="kv"><dt>' + term('senhor', 'Senhor') + '</dt><dd>' + esc(o[3]) + '</dd><dt>' + term('combinacao', 'Combinação') + '</dt><dd>' + esc(o[2]) + '</dd>'
+      + '<dl class="kv"><dt>' + term('senhor', 'Senhor') + '</dt><dd>' + esc(o[3]) + (ST[i] ? '<small class="sd">' + esc(ST[i]) + '</small>' : '') + '</dd><dt>' + term('combinacao', 'Combinação') + '</dt><dd>' + esc(o[2]) + '</dd>'
       + '<dt>' + term('dualidade', 'Dualidade') + '</dt><dd>' + dual(i) + '</dd><dt>Atua em</dt><dd>' + esc(D[i][0]) + '</dd></dl>'
       + '<section class="sx"><h3>Característica</h3><p>' + esc(D[i][1]) + '</p></section>'
       + '<section class="sx neg"><h3>Deficiência / negativo</h3><p>' + esc(D[i][2]) + '</p></section>'
-      + '<section class="sx"><h3>' + term('linha', 'Linhas') + '</h3><div class="lg">' + LN.map(function (n, k) { return '<div><span>' + esc(n) + '</span>' + esc(LV[i][k]) + '</div>'; }).join('') + '</div></section>'
+      + linhasCard(i)
       + apostilasCard(i)
       + '<details' + (dopen ? ' open' : '') + '><summary>Significado e origem</summary><dl class="kv"><dt>Significado</dt><dd>' + esc(m[1]) + '</dd><dt>Origem do nome</dt><dd>' + esc(m[0]) + '</dd>'
       + '<dt>Plano</dt><dd>' + q.p + '</dd><dt>Sentido</dt><dd>' + q.s + '</dd><dt>Na roda</dt><dd>' + ((i & 3) + 1) + 'ª do quadrante ' + q.n + ', entre ' + O[pv][0] + ' e ' + O[nx][0] + '.' + (st ? ' Acende a vela do quadrante no Xirê.' : '') + '</dd>'
@@ -300,11 +313,16 @@
 
   /* ---------- Glossário ---------- */
   var GG = [['A roda', 'e3', ['xire', 'orixa', 'posicao', 'luz', 'polaridade', 'dualidade']], ['Cada orixá', 'e1', ['carater', 'combinacao', 'senhor', 'linha', 'atua', 'deficiencia', 'apostila']], ['O quadrante', 'e2', ['quadrante', 'direcao', 'plano', 'sentido', 'besta']]];
+  function senhores(fonte) {
+    if (!ST.some(Boolean)) return '';
+    return '<details class="gs"><summary>Os 16 Senhores</summary><dl>' + O.map(function (o, i) { return '<dt>' + esc(o[3]) + ' <span>· ' + esc(o[0]) + '</span></dt><dd>' + esc(ST[i] || '—') + '</dd>'; }).join('') + '</dl>'
+      + (fonte ? '<p class="mu">' + esc(fonte) + '</p>' : '') + '</details>';
+  }
   function glos() {
     var t = norm($('gq').value.trim()), h = '';
     GG.forEach(function (g) {
       var it = g[2].filter(function (k) { return G[k] && (!t || norm(G[k][0] + ' ' + G[k][1]).indexOf(t) > -1); }); if (!it.length) return;
-      h += '<h2 class="gh" style="color:var(--' + g[1] + '-tx);border-color:var(--' + g[1] + '-bd)">' + g[0] + '</h2><div class="gg">' + it.map(function (k) { return '<div class="gi" id="rd-g-' + k + '"><h3>' + esc(G[k][0]) + '</h3><p>' + esc(G[k][1]) + '</p></div>'; }).join('') + '</div>';
+      h += '<h2 class="gh" style="color:var(--' + g[1] + '-tx);border-color:var(--' + g[1] + '-bd)">' + g[0] + '</h2><div class="gg">' + it.map(function (k) { return '<div class="gi" id="rd-g-' + k + '"><h3>' + esc(G[k][0]) + '</h3><p>' + esc(G[k][1]) + '</p>' + (k === 'senhor' ? senhores(G[k][2]) : '') + '</div>'; }).join('') + '</div>';
     });
     $('gl').innerHTML = h || '<p class="mu">Nenhum termo encontrado.</p>';
   }
