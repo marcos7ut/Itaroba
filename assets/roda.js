@@ -295,17 +295,30 @@
   function cols() { return view === 'linhas' ? LN : L; }
   function vals(i) { return view === 'linhas' ? LV[i] : V(i); }
   function cl(k) { return view === 'linhas' ? 'Linha de ' + LN[k] : L[k]; }
-  function head() { $('th').innerHTML = '<tr><th scope="col">Orixá</th>' + cols().map(function (l) { return '<th scope="col">' + l + '</th>'; }).join('') + '</tr>'; }
+  function head() {
+    $('th').innerHTML = '<tr><th scope="col" class="c0">Orixá</th>' + cols().map(function (l) {
+      return '<th scope="col">' + (view === 'linhas' ? '<small>Linha de</small>' + esc(l) : esc(l)) + '</th>';
+    }).join('') + '</tr>';
+  }
   function rows() {
     var h = '', s0 = view === 'linhas' ? 0 : 1;
-    $('mi').textContent = view === 'linhas' ? '128 correspondências (16 orixás × 8 linhas). Toque num valor para filtrar; toque no nome para abrir na roda.' : 'Atributos de cada orixá (16 × 10). Toque num valor para filtrar; toque no nome para abrir na roda.';
+    $('mi').textContent = view === 'linhas' ? 'Como ler: na fileira de Oxum, coluna Iansã, está a Iansã de Oxum (Oya - Agangbelê). Em destaque, cada orixá na própria linha. Toque num valor para filtrar; toque no nome para abrir na roda.' : 'Atributos de cada orixá (16 × 10). Toque num valor para filtrar; toque no nome para abrir na roda.';
     $('fc').innerHTML = fv ? '<button type="button" class="chip" id="rd-fx" aria-pressed="true">Filtro: ' + cl(fv.k) + ' = ' + esc(fv.v) + ' ✕</button>' : '';
+    /* Tabela: orixás agrupados por quadrante (faixa colorida), nome fixo à esquerda e cabeçalho fixo no topo.
+       Na matriz de linhas, a célula em que o orixá encontra a própria linha fica em destaque. */
+    var eAnt = -1, par = false, nc = cols().length + 1;
     for (var i = 0; i < 16; i++) {
       if (!ok[i] || (fv && vals(i)[fv.k] !== fv.v)) continue; var e = i >> 2;
-      h += '<tr' + (i === S ? ' class="on" aria-current="true"' : '') + '><th scope="row" style="border-left:4px solid var(--e' + e + '-bd)"><button type="button" class="nmb" data-i="' + i + '">' + B.destacar(O[i][0], T) + '</button></th>'
+      if (e !== eAnt) {
+        eAnt = e; par = false;
+        h += '<tr class="qg" ' + est(e) + '><th scope="rowgroup" colspan="' + nc + '"><span>' + esc(Q[e].n) + ' · ' + esc(Q[e].d) + ' <em>' + esc(Q[e].p) + '</em></span></th></tr>';
+      }
+      par = !par;
+      h += '<tr class="' + (par ? 'r1' : 'r2') + (i === S ? ' on' : '') + '"' + (i === S ? ' aria-current="true"' : '') + ' ' + est(e) + '><th scope="row" class="c0"><button type="button" class="nmb" data-i="' + i + '"><i>' + String(i + 1).padStart(2, '0') + '</i>' + B.destacar(O[i][0], T) + '</button></th>'
         + vals(i).map(function (x, k) {
           var c = (view === 'dados' && k === 4) ? '<span class="pill" style="background:var(--e' + e + '-bg);border-color:var(--e' + e + '-bd);color:var(--e' + e + '-tx)">' + B.destacar(x, T) + '</span>' : B.destacar(x, T);
-          return '<td data-l="' + cl(k) + '">' + (k >= s0 ? '<button type="button" class="cv" data-k="' + k + '" data-v="' + esc(x) + '" title="Filtrar por ' + cl(k) + '">' + c + '</button>' : c) + '</td>';
+          var eu = view === 'linhas' && LK[i] === k, rot = view === 'linhas' ? LN[k] + ' de ' + O[i][0] + ': ' + x : cl(k) + ': ' + x;
+          return '<td data-l="' + cl(k) + '"' + (eu ? ' class="eu"' : '') + '>' + (k >= s0 ? '<button type="button" class="cv" data-k="' + k + '" data-v="' + esc(x) + '" title="' + esc(rot) + ' · toque para filtrar">' + c + '</button>' : '<span class="cv">' + c + '</span>') + '</td>';
         }).join('') + '</tr>';
     }
     $('tb').innerHTML = h || '<tr><td colspan="' + (cols().length + 1) + '">Nenhum orixá para esta busca e filtro.</td></tr>';
