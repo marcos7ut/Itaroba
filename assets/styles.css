@@ -831,7 +831,7 @@ body.com-player .aviso { bottom: calc(9.25rem + env(safe-area-inset-bottom, 0px)
   --serifa: "Playfair", "Times New Roman", Georgia, serif;
   --sans: "Inter Tight", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --grao: url(grao.png);
+  --grao: url(grao.webp);
   /* nomes antigos apontando para a paleta nova */
   --chao: var(--papel); --casca: var(--papel); --cartao: var(--osso); --poco: var(--papel-quente);
   --floresta: var(--acento); --floresta-texto: var(--acento); --pinho-a: var(--tinta-suave); --pinho-b: var(--tinta);

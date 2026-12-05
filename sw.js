@@ -1,10 +1,10 @@
 // Service worker: deixa o app abrir mais rápido e funcionar sem internet
 // depois da primeira visita. Mude a VERSAO sempre que atualizar o app.
-const VERSAO = "acervo-v67";
+const VERSAO = "acervo-v68";
 const ESSENCIAIS = [
   "./", "index.html", "config.js", "manifest.webmanifest",
   "assets/styles.css", "assets/acesso.css", "assets/acesso.js", "assets/leitor-pdf.css", "assets/leitor-pdf.js", "assets/estudos.css", "assets/estudos.js", "assets/vendor/supabase-2.117.3.js", "assets/app.js", "assets/pontos.js", "assets/roda.css", "assets/roda-busca.js", "assets/roda-dados.js", "assets/roda.js", "assets/icone.svg",
-  "assets/icone-192.png", "assets/icone-512.png", "assets/logo-96.png", "assets/logo-192.png", "assets/logo-512.webp", "assets/favicon.png", "assets/grao.png",
+  "assets/icone-192.png", "assets/icone-512.png", "assets/logo-96.webp", "assets/logo-192.webp", "assets/logo-512.webp", "assets/favicon.png", "assets/grao.webp",
   "assets/fonts/intertight.woff2", "assets/fonts/playfair.woff2", "assets/fonts/playfair-it.woff2",
 ];
 
