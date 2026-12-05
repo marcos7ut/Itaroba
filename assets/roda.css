@@ -113,24 +113,41 @@
 #vista-roda .lnk{min-height:2.4rem;padding:.1rem .95rem;border:1.5px solid var(--c);border-radius:99px;background:var(--cb);color:var(--ct);font-weight:700}
 #vista-roda .pill{display:inline-block;padding:0 .6rem;border-radius:99px;border:1.5px solid;font-size:.9rem}
 #vista-roda .term{background:none;border:0;padding:0;font:inherit;color:inherit;border-bottom:2px dotted currentColor;cursor:help}
-#vista-roda .tw{overflow:auto;max-height:72vh;border:1.5px solid var(--fg);border-radius:.5rem;margin-top:.8rem}
-#vista-roda table{border-collapse:separate;border-spacing:0;width:100%;min-width:62rem;font-size:.98rem}
-#vista-roda th,#vista-roda td{padding:.3rem .6rem;text-align:left;border-bottom:1px solid var(--ln);white-space:nowrap}
-#vista-roda thead th{position:sticky;top:0;background:var(--sf);z-index:2;padding:.7rem .6rem;font:700 .75rem var(--san);letter-spacing:.08em;text-transform:uppercase}
-#vista-roda tbody th{position:sticky;left:0;background:var(--bg);z-index:1}
-#vista-roda thead th:first-child{left:0;z-index:3}
-#vista-roda tr.on th,#vista-roda tr.on td{background:var(--sf)}
-#vista-roda .cv,#vista-roda .nmb{border:0;background:none;padding:.45rem .3rem;min-height:2.6rem;text-align:left;border-radius:.3rem}
-#vista-roda .nmb{font:600 1.1rem var(--ser);min-height:3rem}
-#vista-roda .cv:hover,#vista-roda .nmb:hover{background:var(--sf);text-decoration:underline}
-@media(max-width:44rem){#vista-roda .tw{border:0;max-height:none}
-#vista-roda table{display:block;min-width:0}
-#vista-roda thead{display:none}
-#vista-roda ttr{display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem;padding:.8rem;margin-bottom:.7rem;border:1.5px solid var(--fg);background:var(--sf)}
-#vista-roda tbody th{grid-column:1/-1;position:static;border:0;background:none;padding:0}
-#vista-roda tr.on{box-shadow:.25rem .25rem 0 var(--ln)}
-#vista-roda td{border:0;padding:0;white-space:normal}
-#vista-roda td::before{content:attr(data-l);display:block;font:700 .7rem var(--san);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}}
+/* ---------- Matriz: tabela com cabeçalho e coluna do nome fixos ---------- */
+#vista-roda .tw{overflow:auto;max-height:74vh;margin-top:.8rem;border:1.5px solid var(--fg);border-radius:.6rem;background:var(--bg);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#vista-roda table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:.95rem;line-height:1.3}
+#vista-roda th,#vista-roda td{padding:0;text-align:left;vertical-align:middle;border-bottom:1px solid var(--ln);border-right:1px solid var(--ln)}
+#vista-roda td{min-width:7.5rem;max-width:11rem}
+#vista-roda thead th{position:sticky;top:0;z-index:3;background:var(--sf);padding:.55rem .7rem;font:700 .82rem var(--san);color:var(--fg);border-bottom:2px solid var(--fg);white-space:nowrap}
+#vista-roda thead th small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+#vista-roda .c0{position:sticky;left:0;z-index:2;min-width:8.5rem;background:var(--bg);border-right:2px solid var(--fg)}
+#vista-roda thead .c0{z-index:4;background:var(--sf);vertical-align:bottom;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+#vista-roda tbody .c0{box-shadow:inset 5px 0 0 var(--c)}
+#vista-roda .r2 td,#vista-roda .r2 .c0{background:color-mix(in srgb,var(--sf) 55%,var(--bg))}
+#vista-roda tr.qg th{padding:.5rem .7rem .4rem;background:var(--cb);color:var(--ct);border-top:2px solid var(--c);border-bottom:1px solid var(--c);font:700 .74rem var(--san);letter-spacing:.12em;text-transform:uppercase;text-align:left}
+#vista-roda tr.qg span{position:sticky;left:.7rem}
+#vista-roda tr.qg em{font-style:normal;font-weight:500;letter-spacing:.06em;opacity:.8;margin-left:.3rem}
+#vista-roda tr.on td,#vista-roda tr.on .c0{background:var(--cb)}
+#vista-roda td.eu{background:var(--cb)!important;box-shadow:inset 0 0 0 2px var(--c)}
+#vista-roda td.eu .cv{font-weight:700;color:var(--ct)}
+#vista-roda .cv,#vista-roda .nmb{display:block;width:100%;border:0;background:none;color:inherit;text-align:left}
+#vista-roda button.cv,#vista-roda .nmb{cursor:pointer}
+#vista-roda .cv{padding:.55rem .7rem;min-height:2.75rem;font:inherit;overflow-wrap:anywhere}
+#vista-roda .nmb{padding:.5rem .7rem .5rem 1rem;min-height:2.9rem;font:600 1.02rem var(--ser);white-space:nowrap}
+#vista-roda .nmb i{display:block;font:700 .62rem var(--san);font-style:normal;letter-spacing:.1em;color:var(--mu)}
+#vista-roda .cv:hover,#vista-roda .nmb:hover{text-decoration:underline;text-underline-offset:3px}
+#vista-roda .cv:focus-visible,#vista-roda .nmb:focus-visible{outline:2px solid var(--fg);outline-offset:-3px}
+@media(hover:hover){#vista-roda tbody tr:hover td{background:var(--cb)}}
+@media(max-width:44rem){#vista-roda .tw{max-height:72vh}
+#vista-roda table{font-size:.86rem}
+#vista-roda td{min-width:5.9rem;max-width:8.2rem}
+#vista-roda .c0{min-width:0}
+#vista-roda .cv{padding:.45rem .5rem;min-height:2.6rem}
+#vista-roda thead th{padding:.5rem .5rem;font-size:.78rem}
+#vista-roda .nmb{font-size:.92rem;padding:.4rem .5rem .4rem .7rem;min-height:2.6rem}
+#vista-roda .nmb i{display:inline;margin-right:.3rem}}
+#vista-roda .tw-dica{display:none;margin:.5rem 0 0;font-size:.85rem;color:var(--mu)}
+@media(max-width:60rem){#vista-roda .tw-dica{display:block}}
 #vista-roda #rd-gq{width:100%;max-width:28rem;min-height:3.1rem;padding:.5rem 1rem;border:1.5px solid var(--fg);border-radius:.5rem;background:var(--sf);color:var(--fg);font:1.05rem var(--san)}
 #vista-roda .gh{display:block;margin:1.8rem 0 .2rem;padding-bottom:.4rem;border-bottom:3px solid;font:600 1.5rem/1.3 var(--ser)}
 #vista-roda .gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:0 2rem}
@@ -261,3 +278,4 @@
 #vista-roda .gs dt{font-weight:700;margin-top:.55rem}
 #vista-roda .gs dt span{font-weight:400;color:var(--mu)}
 #vista-roda .gs dd{margin:.1rem 0 0;line-height:1.45}
+#vista-roda span.cv{display:flex;align-items:center}
