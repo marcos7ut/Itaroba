@@ -94,7 +94,7 @@
     if (s < 3600) return "agora há pouco"; if (s < 86400) return `há ${Math.floor(s / 3600)} h`;
     const d = Math.floor(s / 86400); return d === 1 ? "ontem" : d < 30 ? `há ${d} dias` : dataHora(t).slice(0, 8);
   };
-  const LOGO = "assets/logo-192.png";
+  const LOGO = "assets/logo-192.webp";
   // Aparelho: um código guardado neste navegador; o servidor só libera o acervo para os aparelhos autorizados
   const APARELHO = "acesso:aparelho";
   function idAparelho() {

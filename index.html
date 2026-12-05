@@ -19,6 +19,9 @@
   <meta property="og:image:alt" content="Templo Itarobá: acervo de palestras e pontos cantados">
   <meta property="og:url" content="https://marcos7ut.github.io/Itaroba/">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Templo Itarobá — Palestras e Pontos Cantados">
+  <meta name="twitter:description" content="Todas as palestras da casa desde 2011 e os pontos cantados das giras, para ler, ouvir e estudar.">
+  <meta name="twitter:image" content="https://marcos7ut.github.io/Itaroba/assets/og-itaroba.jpg">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/icone-192.png">
@@ -109,7 +112,7 @@
             <div class="ab__moeda">
               <span class="ab__camada" style="--i:1"></span><span class="ab__camada" style="--i:2"></span><span class="ab__camada" style="--i:3"></span><span class="ab__camada" style="--i:4"></span><span class="ab__camada" style="--i:5"></span><span class="ab__camada" style="--i:6"></span><span class="ab__camada" style="--i:7"></span><span class="ab__camada" style="--i:8"></span><span class="ab__camada" style="--i:9"></span><span class="ab__camada" style="--i:10"></span><span class="ab__camada" style="--i:11"></span><span class="ab__camada" style="--i:12"></span>
               <div class="ab__face ab__verso">Itarobá</div>
-              <div class="ab__face ab__frente"><img src="assets/logo-512.webp" alt=""><span class="ab__brilho"></span><span class="ab__glint"></span></div>
+              <div class="ab__face ab__frente"><img src="assets/logo-512.webp" width="512" height="512" alt=""><span class="ab__brilho"></span><span class="ab__glint"></span></div>
             </div>
           </div>
           <div class="ab__sombra"></div>
@@ -244,6 +247,9 @@
         eventos.push({ tipo: "onda", t0: t }, { tipo: "flare", t0: t }, { tipo: "tremor", t0: t });
       }
       function luzNuvem(t0, px, forca) { eventos.push({ tipo: "nuvem", t0: t0, x: px, f: forca }); }
+      /* brasa pré-desenhada uma vez (antes eram 46 degradês novos a cada quadro) */
+      var brasaImg = document.createElement("canvas"); brasaImg.width = brasaImg.height = 32;
+      (function () { var bg = brasaImg.getContext("2d"), gg = bg.createRadialGradient(16, 16, 0, 16, 16, 16); gg.addColorStop(0, "rgba(255,214,150,1)"); gg.addColorStop(1, "rgba(255,150,60,0)"); bg.fillStyle = gg; bg.fillRect(0, 0, 32, 32); })();
       for (var i = 0; i < 46; i++) brasas.push({ x: A() * W, y: H * (.3 + A() * .8), v: .25 + A() * .7, s: .8 + A() * 1.8, fase: A() * 6.3, vida: A() });
 
       /* roteiro (ms) */
@@ -339,9 +345,9 @@
         if (ent > 0) brasas.forEach(function (b) {
           b.y -= b.v * dt; b.x += Math.sin(t / 900 + b.fase) * .25 * dt; if (b.y < -10) { b.y = H + 10; b.x = A() * W; }
           var tw = .5 + .5 * Math.sin(t / 260 + b.fase * 3), al4 = ent * (.25 + .55 * tw) * (b.y / H);
-          var gb = x.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.s * 3); gb.addColorStop(0, "rgba(255,214,150," + al4 + ")"); gb.addColorStop(1, "rgba(255,150,60,0)");
-          x.fillStyle = gb; x.fillRect(b.x - b.s * 3, b.y - b.s * 3, b.s * 6, b.s * 6);
+          x.globalAlpha = Math.max(0, Math.min(1, al4)); x.drawImage(brasaImg, b.x - b.s * 3, b.y - b.s * 3, b.s * 6, b.s * 6);
         });
+        x.globalAlpha = 1;
 
         requestAnimationFrame(quadro);
       }
@@ -360,7 +366,7 @@
   <header class="nav" id="nav">
     <div class="nav__capsula">
       <a class="marca" href="#/" aria-label="Início">
-        <img class="marca__logo" src="assets/logo-96.png" srcset="assets/logo-96.png 1x, assets/logo-192.png 2x" width="34" height="34" alt="">
+        <img class="marca__logo" src="assets/logo-96.webp" srcset="assets/logo-96.webp 1x, assets/logo-192.webp 2x" width="34" height="34" alt="">
         <span class="marca__nome" data-config="nomeCasa"></span>
         <span class="marca__curto" aria-hidden="true">Itarobá</span>
       </a>
@@ -432,7 +438,7 @@
             <span class="prancha__sol"></span>
             <svg class="prancha__orbita" viewBox="0 0 400 400"><circle cx="200" cy="200" r="168"/><circle cx="200" cy="200" r="120" stroke-dasharray="3 6"/><path d="M20 300 380 300M200 20v360"/></svg>
             <span class="prancha__pontos"></span>
-            <img src="assets/logo-512.webp" alt="">
+            <img src="assets/logo-512.webp" width="512" height="512" alt="">
           </div>
           <ol class="prancha__indice"><li><i>01</i>Palestras</li><li><i>02</i>Pontos</li><li><i>03</i>Estudo</li></ol>
           <span class="prancha__nota n3">Pedreira · Justiça · Machado</span>
@@ -632,7 +638,7 @@
   <footer class="rodape">
     <div class="rodape__painel">
       <div class="rodape__marca">
-        <img class="marca__logo" src="assets/logo-96.png" srcset="assets/logo-96.png 1x, assets/logo-192.png 2x" width="32" height="32" alt="">
+        <img class="marca__logo" src="assets/logo-96.webp" srcset="assets/logo-96.webp 1x, assets/logo-192.webp 2x" width="32" height="32" alt="">
         <span data-config="nomeCasa"></span>
       </div>
       <p class="rodape__frase">Palestras para ler, estudar e reencontrar.<span id="rodape-desde"></span></p>
