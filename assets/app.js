@@ -429,7 +429,7 @@
       linksPontos.forEach((a) => a.removeAttribute("aria-current"));
       linksRoda.forEach((a) => a.setAttribute("aria-current", "page"));
       palestraAtual = null;
-      document.title = `Roda do Xirê | ${CFG.nomeCasa || "Templo"}`;
+      document.title = `Xirê dos Orixás | ${CFG.nomeCasa || "Templo"}`;
       if (pontos) pontos.esconder();
       if (window.RodaApp) window.RodaApp.mostrar(valor);
       if (veioDeFora) scrollTo(0, 0);
