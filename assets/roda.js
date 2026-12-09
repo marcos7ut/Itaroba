@@ -425,7 +425,7 @@
     if (arrancou) return; arrancou = true;
     window.RodaDados.carregar().then(iniciar).catch(function (e) {
       arrancou = false;
-      $('card').innerHTML = '<p class="xnota">Não foi possível carregar a Roda do Xirê agora. Confira a internet e tente de novo.</p>'; if (window.console) console.error(e);
+      $('card').innerHTML = '<p class="xnota">Não foi possível carregar o Xirê dos Orixás agora. Confira a internet e tente de novo.</p>'; if (window.console) console.error(e);
     });
   }
   window.RodaApp = {
