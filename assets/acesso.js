@@ -417,7 +417,8 @@
     ul.innerHTML = vs.map((m) => {
       const ini = ((m.nome || "?")[0] + (m.sobrenome || "")[0]).toUpperCase();
       const eu = m.id === perfil.id, admin = m.papel === "admin";
-      const acoes = eu ? `<span class="acp__selo">Você · Administrador</span>`
+      const acoes = eu ? `<span class="acp__selo">Você · ${m.dono ? "Dono" : "Administrador"}</span>`
+        : m.dono ? `<span class="acp__selo">Dono do app</span>`
         : admin ? `<span class="acp__selo">Administrador</span><button type="button" class="acp__btn" data-acp-acao="tirar_admin" data-id="${m.id}">Tirar de administrador</button>` : {
         pendente: `<button type="button" class="acp__btn acp__btn--sim" data-acp-acao="aprovar" data-id="${m.id}">Aprovar</button><button type="button" class="acp__btn" data-acp-acao="negar" data-id="${m.id}">Negar</button>`,
         aprovado: `<button type="button" class="acp__btn acp__btn--baixar${m.pode_baixar ? " acp__btn--ligado" : ""}" data-acp-acao="${m.pode_baixar ? "bloquear_download" : "liberar_download"}" data-id="${m.id}" aria-pressed="${!!m.pode_baixar}">${m.pode_baixar ? "✓ Pode baixar PDFs" : "Pode baixar PDFs"}</button><button type="button" class="acp__btn" data-acp-acao="tornar_admin" data-id="${m.id}">Tornar administrador</button><button type="button" class="acp__btn acp__btn--perigo" data-acp-acao="remover" data-id="${m.id}">Remover acesso</button>`,

@@ -1,15 +1,32 @@
 {
+  "id": "./",
   "name": "Templo Itarobá — Palestras e Pontos",
   "short_name": "Itarobá",
-  "description": "Palestras e pontos cantados do Templo Itarobá.",
+  "description": "Palestras, pontos cantados e o Xirê dos Orixás do Templo Itarobá, exclusivo para membros.",
   "lang": "pt-BR",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "categories": ["education", "books", "lifestyle"],
   "background_color": "#140D08",
   "theme_color": "#140D08",
   "icons": [
-    { "src": "assets/icone-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "assets/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icone-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Palestras", "short_name": "Palestras", "description": "Buscar e ler as palestras", "url": "./#/", "icons": [{ "src": "assets/icone-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Pontos cantados", "short_name": "Pontos", "description": "Ouvir os pontos da casa", "url": "./#/pontos", "icons": [{ "src": "assets/icone-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Xirê dos Orixás", "short_name": "Xirê", "description": "Os 16 orixás e os quatro quadrantes", "url": "./#/roda", "icons": [{ "src": "assets/icone-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Palestras salvas", "short_name": "Salvas", "description": "As palestras que você salvou", "url": "./#/favoritas", "icons": [{ "src": "assets/icone-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "assets/telas/inicio.webp", "sizes": "1080x1920", "type": "image/webp", "form_factor": "narrow", "label": "Acervo de palestras" },
+    { "src": "assets/telas/pontos.webp", "sizes": "1080x1920", "type": "image/webp", "form_factor": "narrow", "label": "Pontos cantados" },
+    { "src": "assets/telas/xire.webp", "sizes": "1080x1920", "type": "image/webp", "form_factor": "narrow", "label": "Xirê dos Orixás" },
+    { "src": "assets/telas/inicio-largo.webp", "sizes": "1920x1080", "type": "image/webp", "form_factor": "wide", "label": "Acervo de palestras no computador" }
   ]
 }
