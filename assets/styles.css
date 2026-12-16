@@ -336,6 +336,7 @@ a.etiqueta:hover { background: var(--menta); color: var(--floresta-texto); }
 .vazio { text-align: center; padding: 3.5rem 1.5rem; border-radius: var(--raio-cartao); background: var(--cartao); box-shadow: var(--sombra-cartao); display: flex; flex-direction: column; align-items: center; gap: .75rem; }
 .vazio h2 { margin: 0; font-family: var(--fonte-titulo); font-weight: 300; font-size: 1.9rem; }
 .vazio p { margin: 0 0 .5rem; color: var(--tinta-2); max-width: 30rem; }
+.vazio .vazio__detalhe { font-size: .8rem; opacity: .7; margin-top: .5rem; }
 .mais { display: flex; justify-content: center; margin-top: 2rem; }
 .aviso-exemplo { padding: 1rem 1.25rem; border-radius: 16px; background: var(--menta); color: var(--floresta-texto); font-size: .9375rem; }
 

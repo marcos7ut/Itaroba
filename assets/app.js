@@ -341,7 +341,7 @@
 
   function abrirPalestra(id) {
     const p = estado.porId.get(id);
-    if (!p) { location.hash = "#/"; return; }
+    if (!p) { avisar("Palestra não encontrada. O link pode estar errado."); location.hash = "#/"; return; }
     palestraAtual = p;
     const termos = termosBusca();
 
@@ -641,7 +641,10 @@
       await ARQ.esperar(); // com acesso restrito, só carrega depois que o membro entra
       await carregarDados();
     } catch (e) {
-      el.lista.innerHTML = `<li class="vazio"><h2>Não foi possível carregar o acervo</h2><p>${escapar(e.message)}. Se você abriu o arquivo direto do computador, use um servidor local (veja o README).</p></li>`;
+      const semNet = !navigator.onLine;
+      el.lista.innerHTML = `<li class="vazio"><h2>Não foi possível carregar o acervo</h2><p>${semNet ? "Parece que você está sem internet. Conecte-se e tente de novo." : "Pode ser a internet instável ou o servidor demorando para responder. Tente de novo em alguns segundos."}</p><button type="button" class="botao botao--pinho" id="tentar-de-novo">Tentar de novo</button><p class="vazio__detalhe">Detalhe técnico: ${escapar(e.message || String(e))}</p></li>`;
+      $("#tentar-de-novo").addEventListener("click", () => location.reload());
+      if (window.console) console.error(e);
       return;
     }
     montarFiltros();
@@ -653,6 +656,11 @@
       }
     });
   }
+
+  // ---------- Sem internet ----------
+  // Avisa quando a conexão cai e quando volta: o que já foi aberto continua funcionando.
+  addEventListener("offline", () => avisar("Sem internet. O que você já abriu continua funcionando."));
+  addEventListener("online", () => avisar("Internet de volta."));
 
   // ---------- Nova versão do app ----------
   // Quando sai uma versão nova, o sw.js novo assume sozinho; aqui só avisamos a pessoa
