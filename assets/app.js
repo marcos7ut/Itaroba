@@ -284,6 +284,7 @@
       ? `<strong>${n}</strong> ${n === 1 ? "palestra salva" : "palestras salvas"}`
       : `<strong>${n}</strong> ${n === 1 ? "palestra" : "palestras"}${n !== estado.palestras.length ? ` de ${estado.palestras.length}` : ""}`;
     el.mais.hidden = n <= estado.mostrando;
+    if (window.BuscaUnica) window.BuscaUnica.atualizar(estado.soSalvas ? "" : estado.termo);
   }
 
   // ---------- Leitura ----------

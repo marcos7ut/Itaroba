@@ -597,12 +597,14 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !el.folha.hidden) fecharLetra(); });
 
   // ---------- Ligação com o app ----------
+  let termoPendente = null; // vindo da busca única (página de Palestras)
   window.PontosApp = {
     mostrar(aba) {
       estado.naPagina = true; estado.ctx = "pontos";
       if (aba && aba !== estado.aba) {
         estado.aba = aba; estado.filtro = ""; estado.termo = ""; el.busca.value = "";
       }
+      if (termoPendente !== null) { estado.filtro = ""; estado.termo = el.busca.value = termoPendente; termoPendente = null; }
       carregar()
         .then(() => {
           // Se nada tocou ainda, o player mostra o primeiro ponto da aba aberta
@@ -616,6 +618,17 @@
       estado.naPagina = false; estado.ctx = "palestras";
       renderPlayer();
     },
+    // Busca única: pontos cujo nome ou letra têm a palavra
+    procurar(t) {
+      return carregar().then(() => {
+        const n = normalizar(t);
+        return estado.pontos.filter((p) => p._busca.includes(n)).map((p) => {
+          const l = estado.linhas.find((x) => x.id === p.linha) || {};
+          return { id: p.id, titulo: p.titulo, linha: l.nome || p.linha, aba: abaDe(l), temLetra: !!p.letra };
+        });
+      });
+    },
+    buscarDepois(t) { termoPendente = t; },
     // Salvas, Estudos e o resto: sem player
     esconder() {
       estado.naPagina = false; estado.ctx = null;
