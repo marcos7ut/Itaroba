@@ -632,6 +632,7 @@ a.etiqueta:hover { background: var(--menta); color: var(--floresta-texto); }
 body.com-player { padding-bottom: calc(9.5rem + env(safe-area-inset-bottom, 0px)); }
 body.com-player .aviso { bottom: calc(9.25rem + env(safe-area-inset-bottom, 0px)); }
 .aviso { display: flex; align-items: center; gap: .75rem; max-width: calc(100% - 2rem); width: max-content; }
+.aviso--versao { bottom: auto; top: calc(5.5rem + env(safe-area-inset-top, 0px)); z-index: 70; }
 .aviso__acao { border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; flex: none; }
 
 /* Letra */

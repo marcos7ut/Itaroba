@@ -649,9 +649,34 @@
     depoisDaAbertura(() => {
       (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => carregarDetalhes());
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-        navigator.serviceWorker.register("sw.js").catch(() => {});
+        avisoDeAtualizacao();
       }
     });
+  }
+
+  // ---------- Nova versão do app ----------
+  // Quando sai uma versão nova, o sw.js novo assume sozinho; aqui só avisamos a pessoa
+  // e ela escolhe quando recarregar (assim não perde o que estava lendo ou ouvindo).
+  function avisoDeAtualizacao() {
+    const sw = navigator.serviceWorker;
+    const tinhaVersao = !!sw.controller; // na primeira visita não há o que atualizar
+    let avisou = false;
+    sw.addEventListener("controllerchange", () => {
+      if (!tinhaVersao || avisou) return;
+      avisou = true;
+      const b = document.createElement("div");
+      b.className = "aviso aviso--versao"; b.setAttribute("role", "status");
+      b.innerHTML = '<span>Nova versão do app disponível.</span> <button type="button" class="aviso__acao">Atualizar</button>';
+      b.querySelector("button").addEventListener("click", () => location.reload());
+      document.body.appendChild(b);
+    });
+    sw.register("sw.js").then((reg) => {
+      // App aberto por muito tempo (celular): procura versão nova ao voltar para ele, no máximo 1x por hora
+      let ultima = Date.now();
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && Date.now() - ultima > 36e5) { ultima = Date.now(); reg.update().catch(() => {}); }
+      });
+    }).catch(() => {});
   }
 
   iniciar();
